@@ -2,7 +2,7 @@
   description = "Hyprland configuration flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     hyprland = {
       url = "github:hyprwm/Hyprland/v0.56.0";
@@ -40,10 +40,10 @@
       in {
         default = inputs.wrapper.wrappers.hyprland.wrap {
           inherit pkgs;
-          package = hyprland-pkg;
+          package = pkgs.hyprland;
           configFile = ./hyprland.lua;
           lua.dirs = [./lua];
-          plugins = hyprland-plugins;
+          # plugins = hyprland-plugins;
         };
       }
     );
